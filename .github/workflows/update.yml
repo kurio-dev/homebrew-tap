@@ -1,0 +1,27 @@
+# Once a day: a new release of Kurio goes into the cask.
+name: Update
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Write the newest release into the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./update.sh
+      - name: Commit it
+        run: |
+          git diff --quiet && exit
+          version=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/kurio.rb)
+          git config user.name Kurio
+          git config user.email hello@usekurio.app
+          git commit -am "Kurio $version"
+          git push
