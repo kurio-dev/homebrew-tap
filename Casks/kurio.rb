@@ -2,8 +2,7 @@ cask "kurio" do
   version "0.1.0"
   sha256 "2376e325cff24d1529a1174b151f0d6db0bcbba98430a6fc648800bb7a1240b2"
 
-  url "https://github.com/kurio-dev/releases/releases/download/v#{version}/Kurio.dmg",
-      verified: "github.com/kurio-dev/releases/"
+  url "https://github.com/kurio-dev/releases/releases/download/v#{version}/Kurio.dmg"
   name "Kurio"
   desc "Fast, quiet HTTP client"
   homepage "https://usekurio.app/"
